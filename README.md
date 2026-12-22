@@ -1,42 +1,44 @@
 <div align="center">
 
-# 🔓 TikTok Android SSL Pinning Bypass
+# 🔓 TikTok Android — SSL Pinning Bypass & Private-API Interception
 
-### Intercept, capture & analyze TikTok's HTTPS traffic on Android — no root · 2026
+### Decrypt, capture & reverse-engineer TikTok's private HTTPS API on Android — **no root** · 2026
 
 <br>
 
-[![Download APK](https://img.shields.io/badge/⬇_DOWNLOAD_APK_v48.0.2-ff0050?style=for-the-badge&logo=tiktok&logoColor=white)](../../releases/latest)
+[![Download APK](https://img.shields.io/badge/⬇_DOWNLOAD_APK_v48.3.3-ff0050?style=for-the-badge&logo=tiktok&logoColor=white)](../../releases/latest)
 [![Telegram](https://img.shields.io/badge/Chat_on_Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/MUH4MM4DSH4KIB)
 
-![Android](https://img.shields.io/badge/Android_10--14+-3DDC84?style=flat-square&logo=android&logoColor=white)
+![Android](https://img.shields.io/badge/Android_10--15+-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![ARM64](https://img.shields.io/badge/arm64--v8a-blue?style=flat-square)
 ![armeabi](https://img.shields.io/badge/armeabi--v7a-blue?style=flat-square)
-![Version](https://img.shields.io/badge/TikTok-v48.0.2-ff0050?style=flat-square&logo=tiktok&logoColor=white)
+![Version](https://img.shields.io/badge/TikTok-v48.3.3-ff0050?style=flat-square&logo=tiktok&logoColor=white)
 ![Root](https://img.shields.io/badge/Root-Not_Required-brightgreen?style=flat-square)
+![No Frida](https://img.shields.io/badge/No_Frida_·_No_Xposed-success?style=flat-square)
 
-🔓 Pinning defeated&nbsp;&nbsp;·&nbsp;&nbsp;🔐 Login & OTP&nbsp;&nbsp;·&nbsp;&nbsp;🧬 x-argus / x-gorgon&nbsp;&nbsp;·&nbsp;&nbsp;🎬 Video CDN&nbsp;&nbsp;·&nbsp;&nbsp;⚙️ 32-bit + 64-bit
+**🔓 Pinning defeated** · **🔐 Login & OTP** · **🧬 x-argus / x-gorgon** · **🎬 Video CDN** · **⚙️ 32-bit + 64-bit**
 
-<img width="1022" height="548" alt="image" src="https://github.com/user-attachments/assets/26b4689e-1448-40c9-a275-bb2b6456fe52" />
+<img width="1105" height="853" alt="image" src="https://github.com/user-attachments/assets/ad132813-b7e3-4813-921c-12bcdc258549" />
 
 _Live capture — TikTok Android `passport/email/send_code/` intercepted in cleartext on a modern Android version._
 
 </div>
 
 > [!TIP]
-> **Download the patched APK** from the **[Releases](../../releases/latest)** section — or message me on **[Telegram](https://t.me/MUH4MM4DSH4KIB)** for the newest build or another version.
+> **Grab the patched APK** from **[Releases](../../releases/latest)** — or message me on **[Telegram](https://t.me/MUH4MM4DSH4KIB)** for the newest build, a different version, or a build for another app.
 
 ---
 
 ## ✨ Why This Build
 
-| | |
+|  |  |
 |:--|:--|
-| 🔓 **Full pinning bypass** | Cronet/TTNet **and** libvcn video-CDN pinning both defeated |
-| ⚙️ **Dual-ABI — 32-bit *and* 64-bit** | Patches **`arm64-v8a` AND `armeabi-v7a`** — most bypasses are 64-bit only |
+| 🔓 **Full pinning bypass** | Cronet/TTNet **and** video-CDN pinning both defeated |
+| ⚙️ **Dual-ABI — 32-bit *and* 64-bit** | Patches **`arm64-v8a` AND `armeabi-v7a`** — most public bypasses are 64-bit only |
 | 🔐 **Login flow works** | Passport / OTP / registration captured in cleartext |
 | 🧬 **Signing headers in the clear** | `x-argus`, `x-gorgon`, `x-ladon`, `x-khronos` visible unencrypted |
-| 📱 **No root** | Runs on stock devices — no system changes, no Magisk |
+| 🧩 **Clean patch** | Static native patch — **no root, no Frida, no Xposed**, no runtime hooks to detect |
+| 📱 **Stock devices** | Runs on normal phones — no system changes, no Magisk |
 
 ---
 
@@ -44,13 +46,13 @@ _Live capture — TikTok Android `passport/email/send_code/` intercepted in clea
 
 | App | Package | Version | ABIs |
 |:----|:--------|:-------:|:----:|
-| **TikTok for Android** | `com.zhiliaoapp.musically` | `48.0.2` | `arm64-v8a` · `armeabi-v7a` |
+| **TikTok for Android** | `com.zhiliaoapp.musically` | `48.3.3` | `arm64-v8a` · `armeabi-v7a` |
 
 ---
 
 ## 🎯 What You Can Capture
 
-Full visibility into ByteDance's entire API surface:
+Full visibility into ByteDance's private API surface:
 
 | Surface | Exposed in cleartext |
 |:--------|:---------------------|
@@ -70,7 +72,7 @@ Full visibility into ByteDance's entire API surface:
 
 ## ⚙️ Requirements
 
-**Android 10–14+** on an ARM device (`arm64-v8a` or `armeabi-v7a` — virtually all phones and tablets), plus a MITM proxy — [Burp Suite](https://portswigger.net/burp), [mitmproxy](https://mitmproxy.org/), [Reqable](https://reqable.com), or [Proxypin](https://proxypin.com).
+**Android 10–15+** on an ARM device (`arm64-v8a` or `armeabi-v7a` — virtually all phones and tablets), plus a MITM proxy — [Burp Suite](https://portswigger.net/burp), [mitmproxy](https://mitmproxy.org/), [Reqable](https://reqable.com), or [ProxyPin](https://github.com/wanghongenpin/proxypin).
 
 > [!NOTE]
 > **No root required** — install the patched APK and go (rooted devices work too). On emulators (Nox / LDPlayer / MEmu / BlueStacks), enable **ARM translation** — this APK ships ARM native libraries, so x86/x86_64 emulators need the translation layer. If TikTok crashes on launch, enable ARM translation and reinstall.
@@ -80,7 +82,7 @@ Full visibility into ByteDance's entire API surface:
 ## 🚀 Setup
 
 1. **Uninstall** the official TikTok app *(signatures conflict)*.
-2. **Download** the patched APK from [Releases](../../releases/latest) and **install** it on your device or emulator.
+2. **Download** the patched APK from [Releases](../../releases/latest) and **install** it.
 3. **Trust your proxy CA** — **Settings → Security → Encryption & credentials → Install a certificate → CA certificate**.
 4. **Set the Wi-Fi proxy** — **Settings → Wi-Fi → (network) → Proxy → Manual** → your PC's IP and port.
 5. **Launch TikTok** — log in, browse, upload, or go live, and watch decrypted HTTPS stream into your proxy in real time.
@@ -92,9 +94,24 @@ Full visibility into ByteDance's entire API surface:
 
 <div align="center">
 
-## 💼 Need a Custom Bypass?
+## 💼 Beyond TikTok — Custom Reverse-Engineering
 
-**Custom SSL pinning bypass · automated patching scripts · full reverse-engineering projects** — for any Android or iOS app.
+**I build SSL-bypassed, proxy-ready builds and private-API maps for almost any app — iOS *and* Android.**
+
+</div>
+
+What I do for custom engagements (your own apps, or authorized client testing):
+
+| Service | Details |
+|:--|:--|
+| 🔓 **SSL / TLS pinning bypass** | Any iOS or Android app . |
+| 🧭 **Private & undocumented API mapping** | Turn a hardened app's encrypted traffic into a documented API — endpoints, auth flows, request/response schemas, token lifecycles. |
+| 🧬 **Anti-bot / request-signing analysis** | Reverse and document signing headers (`x-argus`/`x-gorgon`/`x-ladon`-class, HMAC/device tokens) so requests can be understood and replayed in a lab. |
+| 🛡️ **App-protection assessment** | Map and (where authorized) get past root/emulator/debugger detection, basic native anti-tamper, and non-root repackaging — for pentest-style visibility. |
+| ⚙️ **Automated patchers** | Fingerprint-based, version-independent patch scripts so a build survives app updates without a full redo. |
+| 📱 **Non-root patched builds** | Proxy-ready APK/IPA that installs on a stock device — no Magisk, no jailbreak, no runtime hooks. |
+
+<div align="center">
 
 [![Request Custom Work](https://img.shields.io/badge/Message_me_on_Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/MUH4MM4DSH4KIB)
 
@@ -103,7 +120,7 @@ Full visibility into ByteDance's entire API surface:
 ---
 
 > [!NOTE]
-> **Disclaimer** — For educational and security-research purposes only. Not affiliated with, endorsed by, or connected to TikTok or ByteDance. All trademarks belong to their respective owners. Only analyze traffic on accounts and devices you own or are authorized to test. Provided "as is", without warranty of any kind.
+> **Disclaimer** — For educational and security-research purposes only. Not affiliated with, endorsed by, or connected to TikTok or ByteDance. All trademarks belong to their respective owners. Only analyze traffic on accounts and devices **you own or are authorized to test**. Provided "as is", without warranty of any kind.
 
 ---
 
@@ -142,4 +159,5 @@ If this saved you time or helped your research, please **⭐ star the repo** —
 
 ⭐ **Star the repo if it helped your research!**
 
+</div>
 </div>
